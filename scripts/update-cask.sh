@@ -20,22 +20,19 @@ version_gt() {
 
 emit() { [ -n "${GITHUB_OUTPUT:-}" ] && echo "$1=$2" >> "$GITHUB_OUTPUT"; return 0; }
 
-json="$(brew livecheck --cask "$CASK" --newer-only --json 2>/dev/null || true)"
-json="${json:-[]}"
-count="$(jq 'length' <<<"$json")"
+# No --newer-only: it hides skipped checks and up-to-date results alike, so the
+# log cannot tell them apart. Without it, every run logs what upstream reported.
+json="$(brew livecheck --cask "$CASK" --json)" || die "livecheck failed for $CASK: $json"
 
-if [ "$count" -eq 0 ]; then
-  log "$CASK: up to date"
-  emit update_needed false
-  exit 0
-fi
+status="$(jq -r '.[0].status // empty' <<<"$json")"
+[ -z "$status" ] || die "livecheck reported '$status' for $CASK: $(jq -c '.[0].messages // []' <<<"$json")"
 
-current="$(jq -r '.[0].version.current' <<<"$json")"
-latest="$(jq -r '.[0].version.latest'  <<<"$json")"
-[ -n "$latest" ] && [ "$latest" != "null" ] || die "could not resolve latest version for $CASK"
+current="$(jq -r '.[0].version.current // empty' <<<"$json")"
+latest="$(jq -r '.[0].version.latest // empty' <<<"$json")"
+[ -n "$current" ] && [ -n "$latest" ] || die "could not resolve versions for $CASK: $json"
 
 if ! version_gt "$latest" "$current"; then
-  log "$CASK: latest ($latest) is not newer than current ($current); skipping"
+  log "$CASK: up to date (cask $current, upstream $latest)"
   emit update_needed false
   exit 0
 fi
