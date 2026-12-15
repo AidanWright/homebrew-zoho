@@ -16,7 +16,7 @@ cask "zoho-workdrive-truesync" do
 
   pkg "ZohoWorkDriveTS.pkg"
 
-  uninstall pkgutil: "org.zoho.ZohoWorkDriveTrueSync"
+  uninstall pkgutil: "org\\.zoho\\.ZohoWorkDrive\\.\\{(arm64|x86_64)\\}"
 
   zap trash: [
     "~/Library/Application Support/ZohoWorkDriveTrueSync",
