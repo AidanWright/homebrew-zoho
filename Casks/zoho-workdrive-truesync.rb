@@ -1,6 +1,6 @@
 cask "zoho-workdrive-truesync" do
-  version "6.6.0"
-  sha256 "d9bac303af12bb9679743702c21bf570b05d4d3df7076651e753d585816ac9b8"
+  version "6.7.0"
+  sha256 "043beb9e38561ccec7417f0b98d7d5007faa7e40b0cc86370bd106990656ad40"
 
   url "https://zohotruesync.nimbuspop.com/ZohoWorkDriveTS.pkg"
   name "Zoho WorkDrive TrueSync"
