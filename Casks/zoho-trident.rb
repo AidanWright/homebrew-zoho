@@ -1,6 +1,6 @@
 cask "zoho-trident" do
-  version "1.38.2"
-  sha256 "48ca8a4dc0166d9155b0d80321aac98bbe5f8fba38d64f728d8b9e28e837942f"
+  version "1.40.0"
+  sha256 "ad2272069c64cf5a5874441963a5c97cb19bebb7c2845bc2bb55365d4888e35c"
 
   url "https://downloads.zohocdn.com/trident/mac/apple/Trident.dmg"
   name "Zoho Trident"
